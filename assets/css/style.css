@@ -144,3 +144,76 @@ strong {
     color: var(--blue1);
     font-weight: 400;
 }
+/**************************************************/
+/* Collapsible publication groups */
+
+.pub-group {
+    margin-bottom: 1em;
+}
+
+.pub-group > summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.3em;
+    font-weight: 500;
+    color: var(--blue1);
+    padding: 0.4em 0;
+    margin-bottom: 1em;
+    border-bottom: 1px solid #ddd;
+    user-select: none;
+    transition: color 0.3s ease;
+}
+
+.pub-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.pub-group > summary::before {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: 0.7em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease;
+    vertical-align: 0.15em;
+}
+
+.pub-group[open] > summary::before {
+    transform: rotate(45deg);
+    vertical-align: 0.3em;
+}
+
+.pub-group > summary:hover {
+    color: var(--pink1);
+}
+
+/* Thumbnail on the left, title + details on the right.
+   Uniform gap between papers regardless of thumbnail aspect ratio. */
+.pub-item {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 30px;
+    margin-bottom: 2.2em;
+}
+
+.pub-item .research-thumb {
+    grid-row: 1 / 3;
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.pub-item .research-thumb img {
+    display: block;
+}
+
+.pub-item .research-proj-title,
+.pub-item p {
+    grid-column: 2;
+}
